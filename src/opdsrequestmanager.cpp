@@ -64,7 +64,7 @@ QNetworkReply* OpdsRequestManager::opdsResponseFromPath(const QString &path, con
     url.setPath(path);
     url.setQuery(query);
     
-    logger.info("Downloading %s", url.toString(QUrl::FullyEncoded));
+    logger->info("Downloading %s", qPrintable(url.toString(QUrl::FullyEncoded)));
     return KiwixApp::instance()->getHttpClient()->get(url);
 }
 
