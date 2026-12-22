@@ -170,6 +170,21 @@ int main(int argc, char *argv[])
     parser.addVersionOption();
 
     parser.process(a);
+
+    //  Configure application logger
+    Log::Level log_level = Log::Level::NONE;
+    char *logfile = NULL;
+
+    if(parser.isSet(logLevelOption))
+        log_level = static_cast<Log::Level>(parser.value(logLevelOption).toInt());
+
+    if(parser.isSet(logFileOption))
+        logfile = parser.value(logFileOption).toStdString().data();
+    
+    logger = new Log(log_level, logfile);
+
+    auto positionalArguments = parser.positionalArguments();
+
 #ifdef Q_OS_WIN
     if (parentConsoleAttached) {
         // The parent console was only needed for --help/--version/parse errors,
@@ -180,7 +195,7 @@ int main(int argc, char *argv[])
         detachParentConsole(stdoutRedirected, stderrRedirected);
     }
 #endif
-    auto positionalArguments = parser.positionalArguments();
+
     if (a.isRunning()) {
 #ifdef Q_OS_WIN
         // Only the application just started by the user (i.e. this one) can
